@@ -31,7 +31,7 @@ Every 3 weeks the app starts a new cycle and raises each training max by the boo
 
 Example: Anchor template *PR Set + Jokers + 5×5 FSL*, Squat, cycle week 1 (3/5/1 order). Squat training max (TM) 320 lb. Best squat estimated 1RM on record 360 lb. 45 lb bar.
 
-1. **Open.** Today shows the header "Anchor · Week 1 · Squat · TM 320". The sections below are all collapsed except the first one.
+1. **Open.** Today shows the header "Anchor · Week 1 · Squat · TM 320". The sections below are all collapsed except the first one. When every set in a section is confirmed, that section collapses and the next one opens by itself. Tapping a section's heading opens or closes it at any time.
 2. **General warm-up.** A checklist of the 8 Agile 8 items: IT-band foam roll 10–15 passes per leg, adductor foam roll 10–15 per leg, glute/piriformis ball 30 s per side, rollovers into V-sit ×10, fire-hydrant circles 10 forward and 10 back per leg, mountain climbers ×10, groiners ×10 with the last held 10 s, hip-flexor stretch 3 × 10 s per leg. The owner does them and scrolls on. Checking them off is v1.1.
 3. **Jumps/throws.** Target: 20, shown as a number to hit. Logging it is v1.1.
 4. **Barbell warm-up.** 130 lb × 5 (per side: 35, 5, 2.5), 160 × 5 (45, 10, 2.5), 190 × 3 (45, 25, 2.5). Warm-up sets are shown, not logged.
@@ -127,7 +127,7 @@ Every entity ships in v1 unless its Notes say [v1.1].
 | Block | Leader template; number of Leader cycles (2); Anchor template (empty until chosen); number of Anchor cycles (1); TM % for the block; start date | A new block starts after each TM Test |
 | Cycle | Block; kind (Leader, Anchor, 7th Week Deload, 7th Week TM Test); order number; TM per lift at cycle start | Snapshot at the start, so increments are traceable |
 | Session | Cycle; wave week (1, 2 or 3; 7th Weeks have one); lift; queue position; status (planned, in progress, done, skipped); date completed; "ended after main work" flag | One lift per session in v1 |
-| Set | Session; lift; kind (warm-up, main, PR, Joker, supplemental, 7th-Week, TM-test); % of TM; load in lb; prescribed reps; open-ended (yes/no); performed reps (empty = not done); time confirmed | A missed set has reps entered below the prescription. A set never confirmed is not done, never missed |
+| Set | Session; lift; kind (warm-up, main, PR, Joker, supplemental, 7th-Week, TM-test); set number (counted within its kind); % of TM; load in lb; prescribed reps; open-ended (yes/no); performed reps (empty = not done); time confirmed | A missed set has reps entered below the prescription. A set never confirmed is not done, never missed. Finishing a session saves its unconfirmed sets too, with empty performed reps |
 | Warm-up check | Session; done (yes/no) | [v1.1]. The Agile 8 checklist is fixed content |
 | Jumps/throws entry | Session; kind (box jump, broad jump, med-ball throw, other); count | [v1.1] |
 | Assistance entry | Session; category (push, pull, single-leg/core); exercise (from a fixed list, or "Other" with a typed name); reps; load in lb (optional) | [v1.1]. Counts toward the category total |
