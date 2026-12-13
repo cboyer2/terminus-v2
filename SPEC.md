@@ -48,7 +48,7 @@ Example: Anchor template *PR Set + Jokers + 5×5 FSL*, Squat, cycle week 1 (3/5/
 
 The test for v1 is whether someone opens it a second time. The first visit sets up and runs one session. The second visit needs two things the first one left behind: the next session already worked out, and a target built from what was logged. Three capabilities deliver that. Everything else from the earlier 7-item list is in the v1.1 table below, with its "done when" test kept.
 
-1. **Setup to Today.** Pick a Leader from the four reference templates (R18), enter one weight × reps set per main lift, pick 4 or 3 days a week, then land on Today. Your numbers can be reopened from Today's menu to change a TM by hand.
+1. **Setup to Today.** Pick a Leader from the five reference templates (R18), enter one weight × reps set per main lift, pick 4 or 3 days a week, then land on Today. Your numbers can be reopened from Today's menu to change a TM by hand.
    *Done when:* a first-time user with no help reaches Today with all four TMs set in 60 s or less, stopwatch-timed.
 2. **Today, run forward.** Today shows the next session in the queue: general warm-up checklist, jumps target, barbell warm-up, main sets, PR sets, Jokers, supplemental sets, assistance targets and weekly conditioning targets, each load with its plates per side. The queue runs a whole block (R4): Leader ×2, 7th Week Deload, Anchor (picked from the reference Anchors), 7th Week TM Test. It applies the fixed increment at each cycle start (R9).
    *Done when:* for each reference template, a full block at TMs of 100, 225, 300 and 405 lb matches a hand-built reference sheet in every session's order, weight, rep and plate breakdown, with zero mismatches.
@@ -64,7 +64,7 @@ What this v1 deliberately lacks, and what that costs:
 
 | Capability | Moved from | Done when |
 | --- | --- | --- |
-| Full template catalog beyond the four reference templates (Q2) | Earlier v1 item 1 (catalog) | For every added template, a fresh profile runs from setup to the second Leader prompt with no manual date or week entry, and every session matches the reference sheet at TMs of 100, 225, 300 and 405 lb. |
+| Full template catalog beyond the five reference templates (Q2) | Earlier v1 item 1 (catalog) | For every added template, a fresh profile runs from setup to the second Leader prompt with no manual date or week entry, and every session matches the reference sheet at TMs of 100, 225, 300 and 405 lb. |
 | Logging for assistance, jumps/throws, conditioning and the warm-up checklist, plus the rest timer (R14) | Earlier v1 item 4 (in-session logging) | A full session (warm-up through assistance) logs in 30 taps or fewer, assistance, jumps and conditioning entries take 3 taps or fewer each, and a rest timer starts on every confirmed set. |
 | Reset proposals for failed TM tests and stalls (R10), on the Training-max review screen | Earlier v1 item 5 (progression and resets) | All worked test cases in R19 pass, and no TM ever changes except through the scheduled increment, setup, or a user-confirmed choice. |
 | Estimated-1RM trend chart, TM history and the Lift history screen | Earlier v1 item 6 (record) | After any logged session, Lift history shows that session's point, and the chart's TM line matches TM history. |
@@ -100,11 +100,11 @@ Also v1.1, deferred before the cut:
 
 | Screen | Release | Purpose | Primary action | Empty state | Loading state | Error state |
 | --- | --- | --- | --- | --- | --- | --- |
-| Template catalog | v1 lists the four reference templates (R18); the full catalog is v1.1 | Choose a Leader at setup, or the Anchor and next Leader at block boundaries | **Use this template** | If a filter (role, days/week) matches nothing: "No templates fit 3 days a week. Show all." | Rows render from built-in data; placeholder rows appear if it takes over 300 ms | "Templates couldn't load. Close and reopen the app." Nothing else is usable until this resolves |
+| Template catalog | v1 lists the five reference templates (R18); the full catalog is v1.1 | Choose a Leader at setup, or the Anchor and next Leader at block boundaries | **Use this template** | If a filter (role, days/week) matches nothing: "No templates fit 3 days a week. Show all." | Rows render from built-in data; placeholder rows appear if it takes over 300 ms | "Templates couldn't load. Close and reopen the app." Nothing else is usable until this resolves |
 | Template detail | v1 | Show one template: TM %, days/week, every week's sets, supplemental, assistance targets, conditioning caps, source page | **Use this template** | — (every template has data) | Same as catalog | Same as catalog |
 | Your numbers | v1 | Enter one recent set per main lift; preview estimated 1RM and TM. Reopened from Today's menu to change a TM by hand | **Next** (enabled when all 4 rows are valid); **Save** when reopened | Four blank weight fields, reps prefilled to 1, hint: "A set you could do today" | None; the math updates live | Inline per row: "Reps must be 1–10" · "Weight must be 45–1,000 lb" |
 | Schedule & equipment | v1 | Days per week (4 or 3); bar weight; plate pairs owned and how many of each. Reopened from Today's menu | **Start** (**Save** when reopened) | Prefilled: template's default days, 45 lb bar, plate pairs 45/35/25/10/5/2.5 | None | "These plates can't make 5 lb jumps. Add a 2.5 lb pair or accept 10 lb steps." |
-| Today | v1 | Run the next session top to bottom. Its menu holds Do a different session this week, Skip, End session, Your numbers, Schedule & equipment and Record. On a cycle's first session, a one-line notice lists each TM increment. Logging conditioning on off days is v1.1 | **Complete set** (tap a set row) | No program: goes to Template catalog. Block finished: a card "Choose your Anchor" or "Choose your next Leader" | Restoring an in-progress session: spinner for up to 1 s, then the session | Save failed: banner "That set didn't save. Tap to retry." The set stays unconfirmed |
+| Today | v1 | Run the next session top to bottom. Its menu holds Do a different session this week, Skip, Your numbers, Schedule & equipment and Record. On a cycle's first session, a one-line notice lists each TM increment. Logging conditioning on off days is v1.1 | **Complete set** (tap a set row) | No program: goes to Template catalog. Block finished: a card "Choose your Anchor" or "Choose your next Leader" | Restoring an in-progress session: spinner for up to 1 s, then the session | Save failed: banner "That set didn't save. Tap to retry." The set stays unconfirmed |
 | Session summary | v1 | Show what was logged, any rep PRs, and the next session. Tap any set to edit or delete it | **Done** | — | — | Same save-failure banner as Today |
 | Training-max review | v1.1 | At each cycle start, after a TM test, or after a stall: old → new TM per lift, with choices | **Confirm** | "No changes this cycle" (shown only after a 7th Week) | — | Change can't be saved: "TM not changed. Try again." Old TMs stay |
 | Program | v1.1 (in v1, Skip and TM edits are in Today's menu) | Where you are (block, cycle, week, next 6 sessions); edit TMs; insert a 7th Week Deload; skip a session; change the next template | **Edit training maxes** | Before setup: "Pick a template to start" | — | Same save-failure banner |
@@ -205,7 +205,7 @@ Percentages by wave week in **5/3/1 order**:
 - **PR sets have no rep cap.** Each one shows the line "Leave 1–2 reps in the tank" (Forever p.17) and the reps-to-beat target (R15).
 
 **Edge cases**
-- *Stopping partway* (injury, bad day, gym closing). Breaks: a blank set could be read as 0 reps, which is a miss. Handling: a miss is only a set with reps entered below the prescription. A set never confirmed is *not done*: it is not a miss, not a PR and not a record point. **End session** (R16) marks every unconfirmed set as not done.
+- *Stopping partway* (injury, bad day, gym closing). Breaks: a blank set could be read as 0 reps, which is a miss. Handling: a miss is only a set with reps entered below the prescription. A set never confirmed is *not done*: it is not a miss, not a PR and not a record point. **Finish** works at any point and saves every unconfirmed set as not done.
 - *More reps than prescribed on a fixed set*. Handling: tapping a confirmed set's rep count edits it. The extra reps count for rep PRs and e1RM like any other set.
 
 ### R6. Jokers (the only autoregulation in v1)
@@ -224,6 +224,7 @@ Percentages by wave week in **5/3/1 order**:
 | --- | --- | --- |
 | BBB, Forever | 5 × 10. 5/3/1 order: 50% / 60% / 70% in weeks 1/2/3. 3/5/1 order: 60% / 50% / 70%. Template option for advanced lifters or BBB newcomers: 10 points lower each week | 2:00 |
 | BBB, Original | 5 × 10 at one fixed % from 40% to 60%; default 50% | 2:00 |
+| BBB, FSL | 5 × 10 at the week's first-set % | 2:00 |
 | FSL | 5 × 5 at the week's first-set % | 2:00 |
 | SSL | 5 × 5 at the week's second-set % | 2:00 |
 | BBS | 10 × 5 at the week's first-set % | 2:00 |
@@ -351,7 +352,7 @@ Not allowed:
 **Bad day**: after the main sets, an **End after main work** button marks supplemental and assistance as not done, with no penalty and no message (2nd Ed. p.33).
 
 **Edge cases**
-- *Hurt before the main sets are done* (injury). Breaks: **End after main work** appears only after the main sets. Handling: **End session** is in Today's menu at any point. It marks every unconfirmed set as not done (R5), with no message.
+- *Hurt before the main sets are done* (injury). Breaks: **End after main work** appears only after the main sets. Handling: **Finish** works at any point, so there is no separate "end session" control. It saves every unconfirmed set as not done (R5), with no message about them.
 - *Back after a long gap* (missed weeks). Handling: no catch-up or "welcome back" message; Today shows the next session. Whether a long gap should offer a TM Test is Q9.
 
 ### R17. Nutrition targets
@@ -364,6 +365,7 @@ None in v1. The app computes no protein, calorie or meal targets until Q1 is set
 | Template | Role | TM % | Order | Main | PR weeks | Jokers | Supplemental | Assistance per category (reps) | Jumps | Hard / Easy per week | Days |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Forever BBB (p.57–69) | Leader | 85 | 3/5/1 | 5's PRO | none | no | BBB Forever, 60/50/70% | Push 25–50 · Pull 25–50 · SL/Core 0–50 (abs only) | 10 | ≤2 (lifting days) / 3–5 | 4 or 3 |
+| BBB FSL (Boring But Big chapter, p.57–69) | Leader | 85 | 3/5/1 | 5's PRO | none | no | BBB FSL, 70/65/75% | Push 25–50 · Pull 25–50 · SL/Core 0–50 (abs only) | 10 | ≤2 (lifting days) / 3–5 | 4 or 3 |
 | 5's PRO + 5×5 FSL (p.70–74) | Leader or Anchor | 85 | 5/3/1 | 5's PRO | none | no | FSL 5×5 | 50–100 each | 20 | 2–3 / 3–5 | 4 or 3 |
 | PR Set + Jokers + 5×5 FSL (p.76–79, 85) | Anchor | 85 | 3/5/1 | standard reps | 1 and 3 | weeks 1 and 3 | FSL 5×5 | 50–100 each | 20 | 2–3 / 3–5 | 4 or 3 |
 | Original 5/3/1 + FSL (p.176–182) | Anchor | 85 | 5/3/1 | standard reps | 1, 2 and 3 | no | FSL 5×5 | 50–100 each | 10–20 | 3–4 / 3–5 | 4 or 3 |
@@ -371,7 +373,7 @@ None in v1. The app computes no protein, calorie or meal targets until Q1 is set
 Recommended pairing (Forever p.85): Forever BBB → PR Set + Jokers + 5×5 FSL.
 
 **Edge cases**
-- *A Leader with no recommended Anchor in v1* (5's PRO + 5×5 FSL as Leader). Handling: the Anchor list shows the three v1 Anchors in table order, with none preselected.
+- *A Leader with no recommended Anchor in v1* (5's PRO + 5×5 FSL as Leader, BBB FSL). Handling: the Anchor list shows the three v1 Anchors in table order, with none preselected.
 - *A short week* (missed week, travel). Handling: every v1 template runs on 4 or 3 days, and the queue (R4) absorbs weeks with fewer sessions.
 
 ### R19. Worked test cases
@@ -398,6 +400,7 @@ Recommended pairing (Forever p.85): Forever BBB → PR Set + Jokers + 5×5 FSL.
 | 18 | Press TM % overridden to 90; TM Test last set 3 reps | Pass (3 reps needed at 86% and above) |
 | 19 | v1.1: Squat TM 330, TM Test 230 × 5, 265 × 5, 295 × 5, 330 × 0 | Fail; "Lower to 290" (295 × 5 → e1RM 344.1 × 85% = 292.5) |
 | 20 | Leader 1 week 1, Today shows Squat; lifter picks Press from **Do a different session this week** | Press done; Today shows Squat again |
+| 21 | BBB FSL, week 1 (3/5/1), Squat TM 245 | Warm-up 100×5, 125×5, 145×3; main 170×5, 195×5, 220×5; BBB 5×10 at 170 |
 
 ---
 
@@ -405,7 +408,7 @@ Recommended pairing (Forever p.85): Forever BBB → PR Set + Jokers + 5×5 FSL.
 
 Target: Today on screen in 60 s or less. The per-screen times are estimates (assumption).
 
-1. **Template catalog (about 15 s).** The screen is titled "Pick your template." v1 lists the four reference templates, Leaders first; each row shows name, TM %, days per week and a one-line description. The user taps **Forever BBB**, the detail opens with week 1 of the sets, and the user taps **Use this template**.
+1. **Template catalog (about 15 s).** The screen is titled "Pick your template." v1 lists the five reference templates, Leaders first; each row shows name, TM %, days per week and a one-line description. The user taps **Forever BBB**, the detail opens with week 1 of the sets, and the user taps **Use this template**.
 2. **Your numbers (about 30 s).** Four rows: Squat, Bench Press, Deadlift, Press. Each row has a weight field and a reps field prefilled with 1. The user types, for example, 315 and 5, 225 and 5, 405 and 3, 135 and 8. Each row updates live: "e1RM 367 → TM 310 (85%)", "262 → 220", "445 → 375", "171 → 145". The user taps **Next**.
 3. **Schedule & equipment (about 10 s).** "How many days a week?" offers 4 and 3, with the template's default selected. The equipment line reads "45 lb bar · plates 45/35/25/10/5/2.5 · Edit". The user taps **Start**.
 4. **Today.** "Leader 1 · Week 1 · Squat · TM 310", with the R19 case 2 weights and plates.
@@ -442,7 +445,7 @@ There is no account, no tutorial and no TM test in this flow.
 | 4- and 3-day layouts in v1; 2-day in v1.1 | All three layouts in v1 | No reference template prints a 2-day layout outside the 7th Week | Forever p.34, 59 |
 | TM Test only; no separate PR Test week | Offer both 7th Week variants | The TM Test's open last set already records a PR. One fewer path | Forever p.32–33 |
 | v1 = 3 capabilities: setup, Today run forward, barbell logging with rep PRs | The 7-item MVP; backup in place of logging | The bar is a second open, which needs the next session plus a target from the last log. Backup protects the record but gives no reason to come back | None (product choice) |
-| v1 ships the four reference templates in R18 | The full Forever catalog; only the owner's next pair | Together they cover every scheme in the engine (5's PRO, PR sets, Jokers, BBB, FSL) and a full Leader → Anchor pairing, and R19 already tests them | Forever p.57–85, 176–182 |
+| v1 ships the five reference templates in R18 | The full Forever catalog; only the owner's next pair | Together they cover every scheme in the engine (5's PRO, PR sets, Jokers, BBB, FSL) and a full Leader → Anchor pairing, and R19 already tests them. BBB FSL is the fifth because it is what the owner trains | Forever p.57–85, 176–182 |
 | In v1, a failed TM test holds the TM | Lower it automatically (Forever's math); increase as normal | Holding is one of R10's three equal choices, changes nothing on its own, and stays reversible by hand until v1.1 brings the choice screen | Forever p.33 (adapted) |
 | In v1, a missed main, PR or 7th-Week set holds that lift's next increment | Increment anyway; back up 3 increments automatically | No book adds weight after missed reps (Forever backs up 3 increments; 2nd Ed. resets to 90% of e1RM). Holding changes nothing else until v1.1's proposal | Forever p.56; 2nd Ed. p.30 |
 | A lift skipped for a whole cycle gets no increment | Increment anyway (the earlier R4 rule) | A TM shouldn't rise for a lift that wasn't trained | None (product choice) |
@@ -453,6 +456,8 @@ There is no account, no tutorial and no TM test in this flow.
 | A Joker is at least one load step above the set before it | Allow a Joker at the same load | A Joker at the top set's load isn't heavier work | Forever p.75–76 |
 | Setup reps over 10: offer "Use 10 reps" | Reject only; accept and compute above 10 | 10 reps underestimates, which errs light, and keeps setup under 60 s | 2nd Ed. p.8 (start light) |
 | The TM-test pass bar uses the lift's own TM % | The block's TM % | A lift overridden to 90% needs the 3-rep bar | Forever p.33 |
+| BBB FSL runs in 3/5/1 order | 5/3/1 order, as the book's table prints it | The book allows either order for this template, and 3/5/1 is how the owner runs it | Forever (Boring But Big chapter) |
+| **Finish** replaces End session | A separate End session menu item | Finish works at any point and already saves unconfirmed sets as not done, so the two controls did the same thing | None (product choice) |
 
 ---
 
@@ -461,7 +466,7 @@ There is no account, no tutorial and no TM test in this flow.
 | Question | Options | What would settle it |
 | --- | --- | --- |
 | Q1. Are nutrition and sleep in v1? | (a) None. (b) A display-only daily protein target of 0.73–1 g per lb of bodyweight, which needs a bodyweight field. (c) Forever's 4-meal check-off, counting toward 90% compliance | The owner saying whether "cover everything" meant the session only or also food and sleep |
-| Q2. Which templates join the four reference templates in v1.1? | (a) The rest of Forever's FSL-chapter pairings: BBS, SSL, PR Set + FSL (7 total). (b) Every Leader and Anchor in Forever. (c) Only templates the owner asks for, one at a time | The owner listing the templates he expects to run in the next 12 months, plus a timed estimate of entering and testing one template |
+| Q2. Which templates join the five reference templates in v1.1? | (a) The rest of Forever's FSL-chapter pairings: BBS, SSL, PR Set + FSL (7 total). (b) Every Leader and Anchor in Forever. (c) Only templates the owner asks for, one at a time | The owner listing the templates he expects to run in the next 12 months, plus a timed estimate of entering and testing one template |
 | Q3. Pounds only, or pounds and kilograms? | (a) lb only. (b) A per-install lb/kg setting with kg plates (25/20/15/10/5/2.5/1.25) | Whether anyone besides the owner uses v1 within its first 3 months, or the owner trains at a kilogram-plate gym while traveling |
 | Q4. When does sync come in? | (a) Never in v1.x. (b) When the owner logs on both iPhone and iPad. (c) When a second lifter uses the app | Whether the owner logs a session on a second device during the first block |
 | Q5. Can a block run 3 Leaders + 2 Anchors? | (a) Fixed 2 + 1. (b) Per-template value (Forever allows 3 + 2 for beginners and the BBB/BBS challenges). (c) User setting | Whether a challenge template is in the launch set (Q2) |

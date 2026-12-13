@@ -57,7 +57,7 @@ terminus-v2/
 │   │   ├── rounding.ts        R1: load steps, rounding, plates per side, plate counts
 │   │   ├── e1rm.ts            R2
 │   │   ├── setup.ts           R3
-│   │   ├── templates.ts       R18: four plain data entries
+│   │   ├── templates.ts       R18: five plain data entries
 │   │   ├── schemes.ts         R5–R8 and R11: main sets, Jokers, supplemental, 7th Weeks, warm-up
 │   │   ├── queue.ts           R4: block skeleton, next session, Skip, a different session this week
 │   │   ├── progression.ts     R9: increments and holds
@@ -149,27 +149,26 @@ The logging trial (M2) comes before every piece of fun UI: the catalog, the setu
 4. Type 7 on the PR set, then **Finish** → **Done**. Today shows fake session 2.
 5. Open Terminus v1. Its data is untouched (both apps live on the same github.io origin).
 
-**Deliberately broken:** every number is fake and hard-coded. There is no engine, no setup, no record, no menu, and no Skip or End session. The icons are v1's.
+**Deliberately broken:** every number is fake and hard-coded. There is no engine, no setup, no record, no menu, and no Skip. The icons are v1's.
 
 ### M2. Logging trial in the gym (2 sessions, plus 8 real training sessions): the go/no-go gate
 
-**De-risks: A1, the spec's riskiest assumption.** If the trial template has PR sets, it also de-risks A5: the second session's reps-to-beat comes from the first session's log.
+**De-risks: A1, the spec's riskiest assumption.** The trial template is BBB FSL (P4). It has no PR sets, so the trial says nothing about A5; that waits for M5.
 
 **Buildable at the end:** Today runs real sessions for **one template**: the one you'll actually train over the next 2–3 weeks. Your four TMs and the starting week are set in a file. Start the trial at week 1 of a cycle, so the 8 trial sessions fit inside its 12 and no increment logic is needed yet. The app shows:
 - the R11 barbell warm-up and real main and supplemental loads (R1, R5, R7), with plates per side and default plates only
-- reps-to-beat on PR sets (R15)
 - the assistance, jumps and conditioning targets as text (R12, R13)
-- **Skip** and **End session** (R4, R16)
+- **Skip** (R4)
 - the queue for one cycle (R4)
 
 A Debug screen shows the trial numbers: sessions finished and skipped, and for each session the barbell work sets confirmed against those prescribed. It also has **Copy data**, which copies the whole state as text so the trial log can't be lost.
 
 **Files:**
 - Create:
-  - src/engine/rounding.ts, src/engine/e1rm.ts, src/engine/schemes.ts, src/engine/queue.ts (one cycle only), src/engine/record.ts (best e1RM and reps-to-beat only), src/engine/templates.ts (one entry)
+  - src/engine/rounding.ts, src/engine/schemes.ts, src/engine/queue.ts (one cycle only), src/engine/templates.ts (one entry: BBB FSL)
   - src/state/trial.ts
   - src/screens/Debug.svelte
-  - tests/engine/rounding.test.ts and tests/engine/schemes.test.ts, covering R19 cases 2, 5, 6 and 8
+  - tests/engine/rounding.test.ts, schemes.test.ts and queue.test.ts, covering R19 cases 2 (warm-up and main sets), 5 (the load), 8 and 21
 - Change: src/screens/Today.svelte, src/screens/SetRow.svelte, src/screens/Summary.svelte, src/App.svelte, src/state/store.ts
 - Delete: src/state/fake.ts
 
@@ -198,24 +197,24 @@ A Debug screen shows the trial numbers: sessions finished and skipped, and for e
 - R5–R8: Jokers and both 7th Weeks
 - R9: increments and the three holds
 - R15
-- R18: all four templates
+- R18: all five templates
 
 The Debug screen gains **Block preview**: pick a Leader, an Anchor and four TMs, and it lists all 44 sessions with their loads.
 
 **Files:**
 - Create:
-  - src/engine/setup.ts, src/engine/progression.ts
-  - tests/engine/setup.test.ts, e1rm.test.ts, queue.test.ts, progression.test.ts, record.test.ts, templates.test.ts
-  - tests/golden/README.md, plus the 56 golden CSVs: 4 templates × 3 wave weeks × 4 TMs, plus 2 7th Weeks × 4 TMs
+  - src/engine/setup.ts, src/engine/progression.ts, src/engine/e1rm.ts, src/engine/record.ts
+  - tests/engine/setup.test.ts, e1rm.test.ts, progression.test.ts, record.test.ts, templates.test.ts
+  - tests/golden/README.md, plus the 68 golden CSVs: 5 templates × 3 wave weeks × 4 TMs, plus 2 7th Weeks × 4 TMs
 - Change:
-  - src/engine/rounding.ts, schemes.ts, queue.ts, record.ts, templates.ts, types.ts
-  - tests/engine/rounding.test.ts, tests/engine/schemes.test.ts
+  - src/engine/rounding.ts, schemes.ts, queue.ts, templates.ts, types.ts
+  - tests/engine/rounding.test.ts, schemes.test.ts, queue.test.ts
   - src/screens/Debug.svelte
 
 **Acceptance test:**
-1. The test run is green. R19 cases 1–18 and 20 pass, and case 19 is marked v1.1 and skipped.
-2. All 56 golden tables match row for row.
-3. A sequence test passes for each of the 6 Leader→Anchor pairings: 2 Leaders × 3 Anchors.
+1. The test run is green. R19 cases 1–18, 20 and 21 pass, and case 19 is marked v1.1 and skipped.
+2. All 68 golden tables match row for row.
+3. A sequence test passes for each of the 9 Leader→Anchor pairings: 3 Leaders × 3 Anchors.
 4. In Block preview, check Forever BBB → PR Set + Jokers at Squat TM 310: spot-check 5 random rows against your spreadsheet and 3 against the books' printed examples.
 
 **Deliberately broken:**
@@ -228,7 +227,7 @@ The Debug screen gains **Block preview**: pick a Leader, an Anchor and four TMs,
 **De-risks:** A4. It's also the first time anyone but you can start the app, and the first time real data goes through a migration.
 
 **Buildable at the end:**
-- First launch opens the catalog of the four reference templates, then the template detail, then **Your numbers**, then **Schedule & equipment**, then Today. Your numbers shows live e1RM → TM and the **Use 10 reps** offer; Schedule & equipment has the bar, the plates and the plate counts.
+- First launch opens the catalog of the five reference templates, then the template detail, then **Your numbers**, then **Schedule & equipment**, then Today. Your numbers shows live e1RM → TM and the **Use 10 reps** offer; Schedule & equipment has the bar, the plates and the plate counts.
 - Today is driven by the M3 engine from the stored block.
 - Your numbers and Schedule & equipment reopen from Today's menu.
 - Changing a TM recomputes every set not yet confirmed.
@@ -266,7 +265,7 @@ The Debug screen gains **Block preview**: pick a Leader, an Anchor and four TMs,
 - editing or deleting any set from the summary, plus the typo guard (over 20 reps asks to confirm; over 50 is rejected)
 - the new-cycle notice and the hold notices
 - the Anchor and next-Leader cards
-- Today's menu: Do a different session this week, Skip, End session, End after main work
+- Today's menu: Do a different session this week, Skip, End after main work
 - Debug fill helpers: **Fill rest of cycle as prescribed** and **Fill with one miss**, so block boundaries can be tested without six weeks of lifting
 
 **Files:**
@@ -340,11 +339,11 @@ The Debug screen gains **Block preview**: pick a Leader, an Anchor and four TMs,
 
 - **The engine gets the tests.**
   - Every file in engine/ has a matching test file.
-  - R19's 20 worked cases are named tests: case 19 is marked v1.1 and skipped until then.
+  - R19's 21 worked cases are named tests: case 19 is marked v1.1 and skipped until then.
   - Holds, increments and queue order get event-sequence tests: "given these logged sessions, the next cycle starts with these TMs and these reasons".
   - A rule change in SPEC.md means a failing test first, then the fix. This is in CLAUDE.md.
 - **Golden tables are the accuracy check.**
-  - 56 CSVs exported from your Google Sheet: 4 templates × 3 wave weeks × TMs 100/225/300/405, plus both 7th Weeks at the 4 TMs.
+  - 68 CSVs exported from your Google Sheet: 5 templates × 3 wave weeks × TMs 100/225/300/405, plus both 7th Weeks at the 4 TMs.
   - Before trusting a failure, make sure the sheet rounds the way R1 does (see Risks).
   - tests/golden/README.md records the sheet, the tab and the export date.
 - **The UI gets no automated tests:** no component tests, no end-to-end browser suite, no snapshots, no property-based tests. The things most likely to fail (how tapping feels, iOS storage, install) only show up on a real iPhone, so each milestone's human acceptance test is the UI test.
@@ -361,7 +360,7 @@ The Debug screen gains **Block preview**: pick a Leader, an Anchor and four TMs,
 | 1 | You stop logging mid-session; the spec's riskiest assumption is wrong. | The M2 gate, with a stated kill rule, before any fun UI. | M2 |
 | 2 | iOS clears the app's storage, and v1 has no backup (Q7). | Home Screen apps aren't under Safari's 7-day storage cap, but storage can still be evicted under pressure. Request persistent storage, keep Copy data from M2 onward, and answer Q7 before giving the app to anyone else. | M1, M2, M6 |
 | 3 | Your spreadsheet rounds differently from R1 (the 2nd Ed. sheet rounds up), so every half-way load "fails". | Make the sheet use R1's rule before exporting, or record the known differences in tests/golden/README.md. Don't loosen the tests. | M3 |
-| 4 | Neither v1 Leader has PR sets, so the reps-to-beat hook doesn't appear until week 8 of each block (P4). | Run the M2 trial on a template with PR sets if you can, and decide P4 before M5. | M2, M5 |
+| 4 | No v1 Leader has PR sets, so the reps-to-beat hook doesn't appear until week 8 of each block (P4). | The M2 trial runs on BBB FSL, so it can't test the hook. Decide the rest of P4 before M5. | M2, M5 |
 | 5 | The edge-case work in SPEC.md has added about six controls to v1 after the cut to three capabilities. | Build them last (M5), and cut them first (Cut list). | M5 |
 | 6 | Claude Code puts arithmetic in Svelte files, and the engine tests stop covering what the screen shows. | The CLAUDE.md rule that nothing in engine/ imports UI, plus reviewing diffs for percentages or rounding in .svelte files. | All |
 | 7 | v2 and v1 share a github.io origin, and a "reset" wipes v1. | One namespaced key; never clear all storage; M1's acceptance step 5. | M1, M6 |
@@ -379,7 +378,7 @@ Cut from the top. Each line saves roughly a quarter to half a session.
 2. **The typo guard** (the over-20 and over-50 checks): editing and deleting sets covers typos.
 3. **"Do a different session this week"**: lift in queue order.
 4. **Schedule & equipment screen**: hard-code a 45 lb bar and standard plates, and drop the days-per-week question, which does nothing in v1 (P7).
-5. **Two of the four templates**: ship only the Leader/Anchor pair you run (Q2 option c).
+5. **Three of the five templates**: ship only the Leader/Anchor pair you run (Q2 option c).
 6. **The Record screen**: keep the summary's PR badges and reps-to-beat; the list can wait.
 7. **The block-boundary cards**: auto-pick the recommended Anchor, and repeat the same Leader.
 
@@ -390,8 +389,8 @@ Cut from the top. Each line saves roughly a quarter to half a session.
 ## Where you'll be tempted to over-engineer
 
 1. **A template language.** The catalog will invite a generic scheme interpreter that can express every template in Forever, with validation for each.
-   - **Do this instead:** four plain data entries in templates.ts with only the fields R18 lists, plus one small named function for each scheme in schemes.ts.
-   - When Q2 adds a fifth template, add its fields then.
+   - **Do this instead:** five plain data entries in templates.ts with only the fields R18 lists, plus one small named function for each scheme in schemes.ts.
+   - When Q2 adds a sixth template, add its fields then.
 2. **A storage architecture.** The temptation: IndexedDB, a repository layer, event sourcing, sync-ready IDs, a migration framework "for later".
    - **Do this instead:** one JSON document, one version number, and one hand-written function per migration, written the day it's needed.
    - Sync is a v1.x question (Q4). Nothing about it belongs in v1.
@@ -408,11 +407,11 @@ Cut from the top. Each line saves roughly a quarter to half a session.
 | P1 | R4, block order | "The first block after setup skips the TM Test that would normally come first." No TM Test comes first in the stated order, so the sentence has no effect. | Ignore it. Every block ends with a TM Test, and none starts with one. | No |
 | P2 | R9 edge cases | The hold window "since its last increment" never resets for a held lift. One squat miss in Leader 1 would hold squat at Leader 2, at the Anchor, and in every block after that, forever. | The window is the cycle that just ended, plus any 7th Week between it and the new cycle. | Confirm |
 | P3 | R8 vs R9 | At the end of a block, a TM Test pass says "increment", but a miss during the Anchor says "hold". | The TM Test result wins, because it's the newer and more direct test. | Confirm |
-| P4 | MVP 3, R15, R18 | Both v1 Leaders are 5's PRO, so there are **no PR sets for the first 6–7 weeks of every block**. MVP 3's done-when ("the next PR set shows reps-to-beat") can't be observed until the Anchor. Separately, R15's "first PR set ever: show only the prescribed reps" conflicts with a best e1RM that already exists from Leader sets. | Show reps-to-beat whenever any best e1RM exists. Run the M2 trial on a template with PR sets if your training allows. | **Yes**: which template is the trial, and is a hook-free Leader phase acceptable? |
+| P4 | MVP 3, R15, R18 | All v1 Leaders are 5's PRO, so there are **no PR sets for the first 6–7 weeks of every block**. MVP 3's done-when ("the next PR set shows reps-to-beat") can't be observed until the Anchor. Separately, R15's "first PR set ever: show only the prescribed reps" conflicts with a best e1RM that already exists from Leader sets. | Show reps-to-beat whenever any best e1RM exists. The M2 trial is BBB FSL in 3/5/1 order, because that is what you train. | **Yes**, before M5: is a hook-free Leader phase acceptable? (The trial template is settled.) |
 | P5 | R15 rep PRs | A first-ever set at a new load is technically a rep PR. With TMs rising every cycle, almost every session earns badges, so the badges mean nothing. | Badge only when beating an existing record at that exact load, or setting a new best e1RM. | Confirm |
 | P6 | R3, R8 edge case, data model | A per-lift TM % override (75–90%) is in the rules, but no v1 screen can set it: Program and Settings are v1.1, and Your numbers has no field for it. | No override in v1. R8's override edge case can't occur until v1.1. | No |
 | P7 | R4, First 60 seconds | Days per week changes nothing in v1. The queue order is the same at 4 or 3 days, and the conditioning counter that used it is text-only. Also, "this week" in "Do a different session this week" means the wave week, which at 3 days a week spans two calendar weeks. | Keep the question in setup, since the spec lists it, but treat it as a stored preference only. Label the menu item "Do a different session from this wave week". | **Yes**: drop the question from v1 setup to save about 5 seconds? |
-| P8 | MVP 2, success criterion 1 | A "hand-built reference sheet" for full blocks would be about 1,000 sessions: 6 pairings × 4 TMs × 44 sessions, with TMs changing mid-block. Nobody will build that by hand. | 56 per-week golden tables from your spreadsheet, plus sequence tests for block order, plus 3 rows per template checked by hand against the books. | **Yes**: accept this as the meaning of the criterion |
+| P8 | MVP 2, success criterion 1 | A "hand-built reference sheet" for full blocks would be about 1,600 sessions: 9 pairings × 4 TMs × 44 sessions, with TMs changing mid-block. Nobody will build that by hand. | 68 per-week golden tables from your spreadsheet, plus sequence tests for block order, plus 3 rows per template checked by hand against the books. | **Yes**: accept this as the meaning of the criterion |
 | P9 | R3 edge case | "Changing a TM recomputes every session not yet done" doesn't say what happens to a session that's half logged. | Unconfirmed sets in it recompute; confirmed sets keep their logged load. | No |
 | P10 | R8 Deload | "80% × 3 (open to 5)": it's unclear whether this is an open set with number entry and reps-to-beat. | It takes number entry, shows no reps-to-beat, and counts for the record. | No |
 | P11 | MVP 3 done-when | "15 taps or fewer" doesn't define a tap. | Every touch counts, including keypad digits and Done. The walkthrough comes to 13. | No |
