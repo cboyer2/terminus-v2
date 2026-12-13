@@ -1,7 +1,8 @@
 # Terminus v2
 
 A 5/3/1 training app. `SPEC.md` says what it does; `PLAN.md` says what gets
-built when. Right now it is milestone M1: a skeleton with fake sessions.
+built when. Right now it is milestone M2: a gym trial of one template, BBB FSL,
+with the training maxes set in `src/state/trial.ts`.
 
 ## Run it
 

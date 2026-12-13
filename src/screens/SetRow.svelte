@@ -1,28 +1,43 @@
 <script lang="ts">
+  import { loadText, platesPerSide } from "../engine/rounding";
   import type { LoggedSet, PrescribedSet } from "../engine/types";
 
   type Props = {
     row: PrescribedSet;
-    logged: LoggedSet | undefined;
-    onconfirm: (reps: number) => void;
+    logged?: LoggedSet;
+    /** Left out for warm-up rows, which are shown but never logged. */
+    onconfirm?: (reps: number) => void;
   };
   let { row, logged, onconfirm }: Props = $props();
+
+  const plates = $derived(platesPerSide(row.loadLb));
 
   // Fires on the keypad's Done, or when the field loses focus.
   function enterReps(event: Event & { currentTarget: HTMLInputElement }) {
     const text = event.currentTarget.value.trim();
-    if (/^\d+$/.test(text)) onconfirm(Number(text));
+    if (/^\d+$/.test(text)) onconfirm?.(Number(text));
   }
 </script>
 
-{#if logged}
+{#snippet load(reps: string)}
+  <span>
+    <span class="load">{loadText(row.loadLb)} × {reps}</span>
+    {#if plates.length > 0}
+      <span class="plates">{plates.join(", ")} per side</span>
+    {/if}
+  </span>
+{/snippet}
+
+{#if !onconfirm}
+  <div class="set">{@render load(String(row.prescribedReps))}</div>
+{:else if logged}
   <div class="set confirmed">
-    <span class="load">{row.loadLb} lb × {logged.performedReps}</span>
+    {@render load(String(logged.performedReps))}
     <span aria-label="Confirmed">✓</span>
   </div>
 {:else if row.openEnded}
   <label class="set">
-    <span class="load">{row.loadLb} lb × {row.prescribedReps}+</span>
+    {@render load(`${row.prescribedReps}+`)}
     <input
       type="text"
       inputmode="numeric"
@@ -35,7 +50,7 @@
   </label>
 {:else}
   <button class="set" onclick={() => onconfirm(row.prescribedReps)}>
-    <span class="load">{row.loadLb} lb × {row.prescribedReps}</span>
+    {@render load(String(row.prescribedReps))}
     <span class="circle" aria-hidden="true"></span>
   </button>
 {/if}

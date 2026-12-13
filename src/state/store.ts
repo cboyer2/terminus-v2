@@ -4,11 +4,11 @@
 // and nothing else. Never call localStorage.clear().
 import { writable, get, type Readable } from "svelte/store";
 
+import { oneCycle, skipSession } from "../engine/queue";
 import type { LoggedSet, PrescribedSet, Session } from "../engine/types";
-import { FAKE_SESSIONS } from "./fake";
 
 const KEY = "terminus2";
-const VERSION = 1;
+const VERSION = 2;
 
 type AppState = {
   version: typeof VERSION;
@@ -17,12 +17,19 @@ type AppState = {
   sets: LoggedSet[];
 };
 
+function newTrial(): AppState {
+  const ids = Array.from({ length: 12 }, () => crypto.randomUUID());
+  return { version: VERSION, sessions: oneCycle(ids), sets: [] };
+}
+
 /** null means something is stored but can't be read. It is never overwritten. */
 function load(): AppState | null {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw === null) return { version: VERSION, sessions: FAKE_SESSIONS, sets: [] };
+    if (raw === null) return newTrial();
     const doc = JSON.parse(raw);
+    // Version 1 only ever held M1's fake sessions, so there is nothing to keep.
+    if (doc?.version === 1) return newTrial();
     const readable =
       doc?.version === VERSION && Array.isArray(doc.sessions) && Array.isArray(doc.sets);
     return readable ? doc : null;
@@ -110,7 +117,18 @@ export function finishSession(session: Session, prescription: PrescribedSet[]): 
   });
 }
 
-/** Asked on every launch; the browser decides. M2's Debug screen shows the result. */
+export function skip(session: Session): boolean {
+  const current = get(state);
+  if (!current) return false;
+  return save({ ...current, sessions: skipSession(current.sessions, session.id) });
+}
+
+/** The whole document as stored, for Debug's Copy data. */
+export function stateAsText(): string {
+  return JSON.stringify(get(state));
+}
+
+/** Asked on every launch; the browser decides. Debug shows the result. */
 export function requestPersistentStorage(): void {
   navigator.storage?.persist?.().catch(() => {});
 }

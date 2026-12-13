@@ -1,30 +1,53 @@
 <script lang="ts">
+  import { barbellWarmup, workSets } from "../engine/schemes";
   import type { LoggedSet, PrescribedSet, Session } from "../engine/types";
-  import { confirmSet, findSet, finishSession } from "../state/store";
+  import { confirmSet, findSet, finishSession, skip } from "../state/store";
+  import { TRIAL_TEMPLATE, TRIAL_TRAINING_MAXES } from "../state/trial";
   import SetRow from "./SetRow.svelte";
 
   type Props = {
     session: Session;
-    prescription: PrescribedSet[];
     sets: LoggedSet[];
     onfinish: (sessionId: string) => void;
+    ondebug: () => void;
   };
-  let { session, prescription, sets, onfinish }: Props = $props();
+  let { session, sets, onfinish, ondebug }: Props = $props();
 
-  const sections = $derived([
-    { title: "Main sets", rows: prescription.filter((p) => p.kind !== "supplemental") },
-    { title: "Supplemental", rows: prescription.filter((p) => p.kind === "supplemental") },
+  type Section = {
+    title: string;
+    text?: string;
+    warmup?: PrescribedSet[];
+    /** Only these are logged. A section without any is never "complete". */
+    work?: PrescribedSet[];
+  };
+
+  const trainingMax = $derived(TRIAL_TRAINING_MAXES[session.lift]);
+  const prescription = $derived(workSets(TRIAL_TEMPLATE, trainingMax, session.waveWeek));
+  const sections = $derived<Section[]>([
+    { title: "Jumps/throws", text: `Target: ${TRIAL_TEMPLATE.jumps}` },
+    { title: "Barbell warm-up", warmup: barbellWarmup(trainingMax) },
+    { title: "Main sets", work: prescription.filter((p) => p.kind === "main") },
+    { title: "Supplemental", work: prescription.filter((p) => p.kind === "supplemental") },
+    { title: "Assistance", text: TRIAL_TEMPLATE.assistance },
+    { title: "Conditioning", text: TRIAL_TEMPLATE.conditioning },
   ]);
 
-  const isComplete = (index: number) =>
-    sections[index].rows.every((row) => findSet(sets, session.id, row));
+  const isComplete = ({ work }: Section) =>
+    work !== undefined && work.every((row) => findSet(sets, session.id, row));
 
-  // On reopening, start at the first section with something left to do.
-  let open = $state(firstIncompleteOnly());
-  function firstIncompleteOnly(): boolean[] {
-    const first = sections.findIndex((_, i) => !isComplete(i));
+  // A fresh session opens at the top. Reopened mid-session, it opens at the first
+  // section with sets left, or at Assistance once the barbell work is done.
+  let open = $state(initiallyOpen());
+  function initiallyOpen(): boolean[] {
+    let first = 0;
+    if (session.status === "in progress") {
+      first = sections.findIndex((s) => s.work && !isComplete(s));
+      if (first === -1) first = sections.findIndex((s) => s.title === "Assistance");
+    }
     return sections.map((_, i) => i === first);
   }
+
+  let menuOpen = $state(false);
 
   let retry = $state<(() => void) | null>(null);
   function attempt(save: () => boolean, then: () => void) {
@@ -40,9 +63,9 @@
     attempt(
       () => confirmSet(session, row, reps),
       () => {
-        if (!isComplete(index)) return;
+        if (!isComplete(sections[index])) return;
         open[index] = false;
-        if (index + 1 < sections.length && !isComplete(index + 1)) open[index + 1] = true;
+        if (!isComplete(sections[index + 1])) open[index + 1] = true;
       },
     );
   }
@@ -58,10 +81,25 @@
 </script>
 
 <header>
-  <h1>Leader 1 · Week {session.waveWeek} · {session.lift}</h1>
+  <h1>Leader 1 · Week {session.waveWeek} · {session.lift} · TM {trainingMax}</h1>
+  <button class="menu-button" aria-expanded={menuOpen} onclick={() => (menuOpen = !menuOpen)}>
+    Menu
+  </button>
 </header>
 
 <main>
+  {#if menuOpen}
+    <div class="menu">
+      <button
+        class="menu-item"
+        disabled={session.status !== "planned"}
+        onclick={() => attempt(() => skip(session), () => {})}
+      >
+        Skip this session
+      </button>
+      <button class="menu-item" onclick={ondebug}>Debug</button>
+    </div>
+  {/if}
   {#each sections as section, index (section.title)}
     <section>
       <h2>
@@ -71,11 +109,17 @@
           onclick={() => (open[index] = !open[index])}
         >
           <span>{section.title}</span>
-          <span aria-hidden="true">{isComplete(index) ? "✓" : open[index] ? "−" : "+"}</span>
+          <span aria-hidden="true">{isComplete(section) ? "✓" : open[index] ? "−" : "+"}</span>
         </button>
       </h2>
       {#if open[index]}
-        {#each section.rows as row (row.kind + row.setNumber)}
+        {#if section.text}
+          <p class="target">{section.text}</p>
+        {/if}
+        {#each section.warmup ?? [] as row (row.setNumber)}
+          <SetRow {row} />
+        {/each}
+        {#each section.work ?? [] as row (row.setNumber)}
           <SetRow
             {row}
             logged={findSet(sets, session.id, row)}

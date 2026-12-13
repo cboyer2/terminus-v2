@@ -42,10 +42,23 @@ export type LoggedSet = {
   confirmedAt: string | null;
 };
 
+export type WaveWeek = 1 | 2 | 3;
+
+/** Only the R18 fields something reads today. Targets are display text (R11-R13). */
+export type Template = {
+  name: string;
+  weekOrder: "3/5/1";
+  main: "5's PRO";
+  supplemental: "BBB FSL";
+  assistance: string;
+  jumps: string;
+  conditioning: string;
+};
+
 export type Session = {
   id: string;
   lift: LiftName;
-  waveWeek: 1 | 2 | 3;
+  waveWeek: WaveWeek;
   status: "planned" | "in progress" | "done" | "skipped";
   /** Device-local ISO string; null until the session is finished. */
   completedAt: string | null;

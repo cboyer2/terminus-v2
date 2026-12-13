@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { loadText } from "../engine/rounding";
   import type { LoggedSet, Session } from "../engine/types";
 
   type Props = {
@@ -26,12 +27,12 @@
 <main>
   {#each ordered as set (set.kind + set.setNumber)}
     <div class="set" class:not-done={set.performedReps === null}>
-      <span class="load">{set.loadLb} lb × {set.performedReps ?? set.prescribedReps}</span>
+      <span class="load">{loadText(set.loadLb)} × {set.performedReps ?? set.prescribedReps}</span>
       <span>{set.performedReps === null ? "Not done" : "✓"}</span>
     </div>
   {/each}
   <p class="next">
-    {next ? `Next: ${next.lift} · Week ${next.waveWeek}` : "That was the last fake session."}
+    {next ? `Next: ${next.lift} · Week ${next.waveWeek}` : "That was the last trial session."}
   </p>
 </main>
 
